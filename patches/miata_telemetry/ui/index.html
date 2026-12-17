@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Vehicle Gauges</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div id="app">
+    <div id="topbar">
+      <button id="btnBack" class="top-btn" type="button">&larr; Back</button>
+      <div id="topRight">
+        <span id="tpmsPill" class="pill pill-ok">TPMS: OK</span>
+        <button id="btnUnit" class="top-btn" type="button">&deg;F / MPH</button>
+      </div>
+    </div>
+
+    <div id="main">
+      <!-- LEFT: Top-down Miata + 4 Wheels + Steering & Brake -->
+      <div class="col col-car">
+        <div id="carStage">
+          <div class="w-box" id="wFL"><div class="w-lbl">Front Left</div><div class="w-val" id="valFL">0</div><div class="w-u unit-spd">MPH</div></div>
+          <div class="w-box" id="wFR"><div class="w-lbl">Front Right</div><div class="w-val" id="valFR">0</div><div class="w-u unit-spd">MPH</div></div>
+
+          <svg id="carSvg" viewBox="0 0 110 200" width="104" height="190">
+            <rect x="22" y="14" width="66" height="172" rx="26" ry="30" fill="#141414" stroke="#525252" stroke-width="3"/>
+            <path d="M30 62 Q55 48 80 62 L75 96 Q55 92 35 96 Z" fill="#050505" stroke="#737373" stroke-width="2"/>
+            <path d="M34 136 Q55 142 76 136 L79 162 Q55 168 31 162 Z" fill="#050505" stroke="#525252" stroke-width="2"/>
+            <rect id="svgFL" x="10" y="32" width="10" height="32" rx="3" fill="#22c55e"/>
+            <rect id="svgFR" x="90" y="32" width="10" height="32" rx="3" fill="#22c55e"/>
+            <rect id="svgRL" x="10" y="132" width="10" height="32" rx="3" fill="#22c55e"/>
+            <rect id="svgRR" x="90" y="132" width="10" height="32" rx="3" fill="#22c55e"/>
+          </svg>
+
+          <div class="w-box" id="wRL"><div class="w-lbl">Rear Left</div><div class="w-val" id="valRL">0</div><div class="w-u unit-spd">MPH</div></div>
+          <div class="w-box" id="wRR"><div class="w-lbl">Rear Right</div><div class="w-val" id="valRR">0</div><div class="w-u unit-spd">MPH</div></div>
+        </div>
+
+        <div class="m-row"><span class="m-lbl">Steering Angle</span><span class="m-val" id="valSteer">0&deg;</span></div>
+        <div class="bar"><div id="barSteer" class="steer-pin"></div></div>
+
+        <div class="m-row" style="margin-top:12px;"><span class="m-lbl">Brake Pressure</span><span class="m-val" id="valBrake">0</span></div>
+        <div class="bar"><div id="barBrake" class="fill fill-red" style="width:0%"></div></div>
+      </div>
+
+      <!-- CENTER: Gear, RPM, Throttle & G-Force -->
+      <div class="col col-drive">
+        <div id="gearRpmRow">
+          <div id="gearCard">
+            <div class="lbl-sm">Gear</div>
+            <div id="valGear">N</div>
+          </div>
+          <div id="rpmCard">
+            <div class="m-row"><span class="m-lbl">RPM</span><span class="m-val" id="valRpm">--</span></div>
+            <div class="bar"><div id="barRpm" class="fill fill-red" style="width:0%"></div></div>
+            <div class="m-row" style="margin-top:10px;"><span class="m-lbl">Throttle</span><span class="m-val" id="valThr">--%</span></div>
+            <div class="bar"><div id="barThr" class="fill fill-white" style="width:0%"></div></div>
+          </div>
+        </div>
+
+        <div id="gBox">
+          <div class="lbl-sm" style="margin-bottom:6px;">G-Force</div>
+          <div id="gCircle">
+            <div class="g-inner"></div>
+            <div class="g-h"></div>
+            <div class="g-v"></div>
+            <div id="gDot"></div>
+          </div>
+          <div class="g-nums">Side <strong id="valLatG">0.00</strong>G &bull; Fwd <strong id="valLonG">0.00</strong>G &bull; Yaw <strong id="valYaw">0</strong></div>
+        </div>
+      </div>
+
+      <!-- RIGHT: Plain-English Car Vitals -->
+      <div class="col col-vitals">
+        <div class="v-item">
+          <div class="v-lbl">Engine Coolant</div>
+          <div class="v-big" id="valCoolant">--&deg;F</div>
+        </div>
+
+        <div class="v-pair">
+          <div class="v-half">
+            <div class="v-lbl">Intake Air</div>
+            <div class="v-med" id="valIntake">--&deg;F</div>
+          </div>
+          <div class="v-half">
+            <div class="v-lbl">Outside Air</div>
+            <div class="v-med" id="valOutside">--&deg;F</div>
+          </div>
+        </div>
+
+        <div class="m-row" style="margin-top:12px;"><span class="m-lbl">Engine Load</span><span class="m-val" id="valLoad">--%</span></div>
+        <div class="bar"><div id="barLoad" class="fill fill-green" style="width:0%"></div></div>
+
+        <div class="m-row" style="margin-top:12px;"><span class="m-lbl">Fuel Level</span><span class="m-val" id="valFuel">--%</span></div>
+        <div class="bar"><div id="barFuel" class="fill fill-amber" style="width:0%"></div></div>
+
+        <div class="m-row" style="margin-top:10px;"><span class="m-lbl">Oil Life</span><span class="m-val" id="valOil">OK</span></div>
+        <div class="m-row" style="margin-top:6px;"><span class="m-lbl">Avg Economy</span><span class="m-val" id="valMpg">--</span></div>
+        <div class="m-row" style="margin-top:6px;font-size:13px;"><span class="m-lbl">Pulse <strong id="valPulse" style="color:#fff">--</strong></span><span class="m-val" style="color:#9ca3af">Slope <strong id="valSlope" style="color:#fff">--</strong></span></div>
+      </div>
+    </div>
+  </div>
+  <script src="app.js" type="text/javascript"></script>
+</body>
+</html>

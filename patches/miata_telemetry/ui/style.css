@@ -1,0 +1,194 @@
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html, body {
+  width: 800px;
+  height: 480px;
+  overflow: hidden;
+  background: #000000;
+  color: #ffffff;
+  font-family: Arial, Helvetica, sans-serif;
+  -webkit-user-select: none;
+  user-select: none;
+}
+
+#app { width: 800px; height: 480px; background: #000000; }
+
+#topbar {
+  height: 46px;
+  padding: 6px 12px;
+  border-bottom: 2px solid #222222;
+  overflow: hidden;
+}
+#btnBack { float: left; }
+#topRight { float: right; }
+
+.top-btn {
+  background: #141414;
+  color: #ffffff;
+  border: 2px solid #3a3a3a;
+  padding: 5px 14px;
+  font-size: 16px;
+  font-weight: bold;
+  cursor: pointer;
+}
+.top-btn:active { background: #cc0000; border-color: #ff2222; }
+
+.pill {
+  display: inline-block;
+  padding: 5px 12px;
+  margin-right: 8px;
+  font-size: 16px;
+  font-weight: bold;
+  border: 2px solid #22c55e;
+  color: #4ade80;
+  background: #052e16;
+}
+.pill-low   { border-color: #ef4444; color: #fca5a5; background: #450a0a; }
+.pill-fault { border-color: #f59e0b; color: #fde68a; background: #451a03; }
+
+#main {
+  width: 800px;
+  height: 434px;
+  padding: 10px 12px;
+  overflow: hidden;
+}
+
+.col {
+  float: left;
+  height: 414px;
+  background: #0d0d0d;
+  border: 2px solid #262626;
+  padding: 12px;
+  margin-right: 10px;
+}
+.col:last-child { margin-right: 0; }
+
+.col-car    { width: 292px; }
+.col-drive  { width: 238px; }
+.col-vitals { width: 226px; }
+
+#carStage {
+  position: relative;
+  width: 264px;
+  height: 264px;
+  margin-bottom: 14px;
+}
+#carSvg {
+  position: absolute;
+  left: 80px;
+  top: 36px;
+}
+
+.w-box {
+  position: absolute;
+  width: 78px;
+  background: #000000;
+  border: 2px solid #2e2e2e;
+  padding: 6px 4px;
+  text-align: center;
+}
+#wFL { left: 0; top: 24px; }
+#wFR { right: 0; top: 24px; }
+#wRL { left: 0; bottom: 24px; }
+#wRR { right: 0; bottom: 24px; }
+
+.w-lbl { font-size: 11px; color: #9ca3af; font-weight: bold; }
+.w-val { font-size: 28px; font-weight: bold; color: #ffffff; line-height: 32px; }
+.w-u   { font-size: 11px; color: #737373; font-weight: bold; }
+
+.m-row { overflow: hidden; font-size: 15px; font-weight: bold; margin-bottom: 5px; }
+.m-lbl { float: left; color: #9ca3af; }
+.m-val { float: right; color: #ffffff; }
+
+.bar {
+  width: 100%;
+  height: 14px;
+  background: #1a1a1a;
+  border: 2px solid #333333;
+  position: relative;
+  overflow: hidden;
+}
+.fill { height: 100%; }
+.fill-red   { background: #dc2626; }
+.fill-white { background: #e5e7eb; }
+.fill-green { background: #22c55e; }
+.fill-amber { background: #f59e0b; }
+
+.steer-pin {
+  position: absolute;
+  top: 0; left: 50%;
+  width: 14px; height: 100%;
+  margin-left: -7px;
+  background: #38bdf8;
+}
+
+#gearRpmRow { overflow: hidden; margin-bottom: 18px; }
+#gearCard {
+  float: left;
+  width: 68px;
+  height: 104px;
+  background: #000000;
+  border: 2px solid #2e2e2e;
+  text-align: center;
+  padding-top: 8px;
+  margin-right: 10px;
+}
+.lbl-sm { font-size: 13px; font-weight: bold; color: #9ca3af; text-align: center; }
+#valGear { font-size: 54px; font-weight: bold; color: #ffffff; line-height: 66px; }
+
+#rpmCard { float: left; width: 132px; padding-top: 4px; }
+
+#gBox { text-align: center; }
+#gCircle {
+  width: 176px;
+  height: 176px;
+  margin: 0 auto 10px auto;
+  border-radius: 88px;
+  border: 2px solid #404040;
+  background: #000000;
+  position: relative;
+}
+.g-inner {
+  position: absolute;
+  left: 44px; top: 44px;
+  width: 84px; height: 84px;
+  border-radius: 42px;
+  border: 2px dashed #2e2e2e;
+}
+.g-h { position: absolute; left: 0; top: 86px; width: 100%; height: 2px; background: #222222; }
+.g-v { position: absolute; top: 0; left: 86px; height: 100%; width: 2px; background: #222222; }
+#gDot {
+  position: absolute;
+  left: 79px; top: 79px;
+  width: 16px; height: 16px;
+  border-radius: 8px;
+  background: #dc2626;
+  border: 2px solid #ffffff;
+}
+.g-nums { font-size: 14px; color: #9ca3af; font-weight: bold; }
+.g-nums strong { color: #ffffff; }
+
+.v-item {
+  background: #000000;
+  border: 2px solid #2e2e2e;
+  padding: 10px;
+  text-align: center;
+  margin-bottom: 10px;
+}
+.v-lbl { font-size: 13px; color: #9ca3af; font-weight: bold; margin-bottom: 4px; }
+.v-big { font-size: 40px; font-weight: bold; color: #ffffff; line-height: 44px; }
+
+.v-pair { overflow: hidden; margin-bottom: 6px; }
+.v-half {
+  float: left;
+  width: 96px;
+  background: #000000;
+  border: 2px solid #2e2e2e;
+  padding: 8px 4px;
+  text-align: center;
+}
+.v-half:first-child { margin-right: 6px; }
+.v-med { font-size: 24px; font-weight: bold; color: #ffffff; line-height: 28px; }
+
+.temp-cold { color: #38bdf8; }
+.temp-ok   { color: #4ade80; }
+.temp-hot  { color: #ef4444; }
