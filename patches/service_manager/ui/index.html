@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Service Manager</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="shell">
+    <div class="topbar">
+      <div class="title">SERVICE MANAGER</div>
+      <div id="modeBadge" class="pill pill-locked">CARPLAY + CAM LOCKED ON</div>
+      <button id="btnBack" class="btn btn-back" type="button">BACK</button>
+    </div>
+
+    <div id="statusBar" class="status-bar">Loading current service config...</div>
+
+    <div id="serviceList" class="list"></div>
+
+    <div class="footer">
+      <button id="btnApply" class="btn btn-primary" type="button">APPLY &amp; REBOOT</button>
+      <button id="btnRestore" class="btn btn-secondary" type="button">RESTORE STOCK</button>
+      <span id="countInfo" class="count-info"></span>
+    </div>
+  </div>
+  <script src="app.js"></script>
+</body>
+</html>
