@@ -34,9 +34,9 @@ DISABLE_SERVICES = {
     "jciDAB", "jcidvd", "jcitv",
     "jciUSBMS", "jciUSBM", "jciITT", "jciITTS",
     "aap_service", "jciAAPA",
-    # SMS / Phonebook / Misc Driving Stats / Traffic (keep jciEem & jciVwm!)
+    # SMS / Phonebook / Misc Driving Stats / Traffic (keep jciEem, jciVwm & jciblmVdt for telemetry!)
     "jciMSGS", "jciMSG", "jciPB", "pbs", "jcibteca",
-    "jciDriverid", "jciblmVdt", "jciIdm", "jciVdtcon", "jcitraffic",
+    "jciDriverid", "jciIdm", "jciVdtcon", "jcitraffic",
 }
 
 # CarPlay & UI critical-path services to allow on both i.MX6 CPU cores (0x03)

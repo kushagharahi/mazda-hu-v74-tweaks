@@ -6,7 +6,7 @@ Self-contained, locally-validated patches for Mazda Connect Gen 1 (firmware `74.
 
 | Patch | Target File | Purpose |
 | :--- | :--- | :--- |
-| [fast_carplay/](fast_carplay/README.md) | `/jci/sm/sm_WCP.conf` | Cuts Wireless CarPlay boot-ready time by ~20s (`52.3s` → `32.6s`) by unblocking Wi-Fi/BT dependencies, disabling 37 unused services, and unlocking dual-core affinity. |
+| [fast_carplay/](fast_carplay/README.md) | `/jci/sm/sm_WCP.conf` | Cuts Wireless CarPlay boot-ready time by ~20s (`52.3s` → `32.6s`) by unblocking Wi-Fi/BT dependencies, disabling unused services, and unlocking dual-core affinity. |
 | [fast_startup_disclaimer/](fast_startup_disclaimer/README.md) | `/jci/gui/apps/system/js/systemApp.js` | Safely disables the startup safety disclaimer (instant `0ms` synchronous dismiss instead of `3500ms`) without causing a bootloop. |
 
 ## Safety & Workflow
