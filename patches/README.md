@@ -11,6 +11,7 @@ Self-contained, locally-validated patches for Mazda Connect Gen 1 (firmware `74.
 | [no_reverse_safety_text/](no_reverse_safety_text/README.md) | `/jci/nativegui/images/SafetyText_*.png` | Removes the "Please check surroundings for safety" banner at the bottom of the reverse camera screen. |
 | [miata_telemetry/](miata_telemetry/README.md) | `/jci/gui/apps/system/js/systemApp.js`, `/jci/scripts/start_network.sh` | Zero-hardware **Applications → Miata Telemetry** 800×480 live dashboard (TPMS status, 4-wheel speeds, G-meter, steering, brake, gear/RPM/throttle, temps, battery SOC, fuel, oil, A/C). |
 | [service_manager/](service_manager/README.md) | `/jci/gui/apps/_servicemanager/`, `systemApp.js`, `start_network.sh` | Lazy-loaded in-HU **Applications → Service Manager** toggle UI + loopback Lua backend (`127.0.0.1:8088`) to enable/disable service groups on the car with zero boot perf hit. |
+| [instant_ui/](instant_ui/README.md) | `/jci/gui/common/transitions/js/TransitionsGen.js`, `List2Ctrl.js` | Routes all 29 standard `200ms–600ms` UI transitions to Mazda's built-in `0ms` Snap transition (preserving CarPlay transitions) and cuts list toggle/swipe delays. |
 
 ## Safety & Workflow
 
