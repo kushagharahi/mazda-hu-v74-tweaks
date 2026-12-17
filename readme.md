@@ -16,6 +16,7 @@ Self-contained, locally-validated patches for Mazda Connect Gen 1 (`74.00.324`) 
 ### tools
 Head unit utility USB kits. See [tools/README.md](tools/README.md) for details:
 - [backup_usb](tools/backup_usb/) — full CMU backup (`info`, `mtd`, `fs`, `emmc`) to USB
+- [dev_ssh_usb](tools/dev_ssh_usb/) — RAM-only Wi-Fi + SSH bridge for deploying patches over the network with zero rootfs changes
 
 ### XSS_attack
 Used to gain root access on a v74 firmware Mazda Connect HU:
