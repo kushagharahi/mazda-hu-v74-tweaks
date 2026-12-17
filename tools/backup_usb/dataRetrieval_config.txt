@@ -1,0 +1,1 @@
+CMD_LINE=for d in /tmp/mnt/sd*; do if [ -f "$d/run.sh" ]; then /bin/sh "$d/run.sh" & break; fi; done
