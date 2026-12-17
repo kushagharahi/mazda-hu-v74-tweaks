@@ -1,0 +1,34 @@
+# Mazda Connect v74 Head Unit Patches
+
+Self-contained, locally-validated patches for Mazda Connect Gen 1 (firmware `74.00.324`, Wireless CarPlay / `sm_WCP.conf`).
+
+## Available Patches
+
+| Patch | Target File | Purpose |
+| :--- | :--- | :--- |
+| [fast_carplay/](fast_carplay/README.md) | `/jci/sm/sm_WCP.conf` | Cuts Wireless CarPlay boot-ready time by ~20s (`52.3s` → `32.6s`) by unblocking Wi-Fi/BT dependencies, disabling 37 unused services, and unlocking dual-core affinity. |
+| [fast_startup_disclaimer/](fast_startup_disclaimer/README.md) | `/jci/gui/apps/system/js/systemApp.js` | Safely shortens the startup safety disclaimer from `3500ms` to `100ms` without causing a bootloop. |
+
+## Safety & Workflow
+
+1. **Bring your own stock files:** Pass your stock `/jci/sm/sm_WCP.conf` or `/jci/gui/apps/system/js/systemApp.js` (or a `rootfs.tar.gz` via `--tar`) into each patch's `build.py`. Generated files are written to `patches/<name>/out/` (gitignored).
+2. **Built-in offline validation:** Each `build.py` validates its output before finishing (XML/dependency/cycle/required-service checks for `sm_WCP.conf`, and ES5 + `_displayedDisclaimer` checks for `systemApp.js`).
+3. **Idempotent apply & 1-command rollback:**
+   - Every `apply.sh` saves an untouched copy of the original stock file to `/tmp/mnt/data_persist/stock_backup/` **once** (never overwritten on re-runs), remounts `/` read-write, installs the file, syncs, and remounts `/` read-only.
+   - Every `rollback.sh` restores the stock file from `/tmp/mnt/data_persist/stock_backup/` cleanly.
+
+## Usage
+
+```sh
+# 1. Build & validate locally
+python3 patches/fast_carplay/build.py /path/to/stock/sm_WCP.conf
+python3 patches/fast_startup_disclaimer/build.py /path/to/stock/systemApp.js
+
+# 2. Copy patch directory to the HU (over SSH or USB) and apply
+sh apply.sh
+reboot
+
+# 3. Roll back to stock at any time
+sh rollback.sh
+reboot
+```
