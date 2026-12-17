@@ -1,18 +1,18 @@
 # Fast Startup Disclaimer (`fast_startup_disclaimer`)
 
-Safely shortens the Mazda Connect v74 startup safety disclaimer from **`3500ms` → `100ms`** in `/jci/gui/apps/system/js/systemApp.js`.
+Safely disables the Mazda Connect v74 startup safety disclaimer (instant `0ms` synchronous dismiss instead of the stock `3500ms` wait) in `/jci/gui/apps/system/js/systemApp.js`.
 
-## Why this works (and why the old `sed` script bootlooped)
+## How it works
 
-The legacy `scripts/removeStartupDisclaimer.sh` renamed `systemApp.prototype._displayedDisclaimer` to `_noDisplayedDisclaimer`. However, `systemApp.prototype.appInit()` still binds `this._displayedDisclaimer.bind(this)` during startup, throwing an uncaught `TypeError` on boot and triggering a watchdog bootloop.
-
-Instead, this patch keeps `_displayedDisclaimer` and its full MMUI lifecycle (`DisposeIntroVideo`, `Timeout`, `NotifyDisclaimerEnd`) intact and simply changes:
+Keeps `systemApp.prototype._displayedDisclaimer` and its full MMUI lifecycle (`DisposeIntroVideo`, `Timeout`, `NotifyDisclaimerEnd`) intact and uses Mazda's built-in `< 0` immediate-timeout branch:
 
 ```js
 this._disclaimerTime.remaining = 3500;
 // ->
-this._disclaimerTime.remaining = 100;
+this._disclaimerTime.remaining = -1;
 ```
+
+When `_displayedDisclaimer()` runs, `this._disclaimerTime.remaining < 0` is immediately true and synchronously sends `framework.sendEventToMmui(this.uiaId, "Timeout")` with zero `setTimeout` delay.
 
 ## Validation
 

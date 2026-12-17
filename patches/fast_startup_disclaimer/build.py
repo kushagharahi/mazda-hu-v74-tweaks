@@ -22,7 +22,7 @@ OUT_DIR = os.path.join(os.path.dirname(os.path.abspath(__file__)), "out")
 
 def patch_system_app(raw_js: str) -> str:
     target = "this._disclaimerTime.remaining = 3500;"
-    replacement = "this._disclaimerTime.remaining = 100;"
+    replacement = "this._disclaimerTime.remaining = -1;"
     if target not in raw_js:
         raise RuntimeError("Could not find expected 3500ms disclaimer timer in systemApp.js")
     return raw_js.replace(target, replacement)
@@ -46,8 +46,8 @@ def validate_system_app(code: str, path: str) -> int:
     # Ensure _displayedDisclaimer prototype method is still defined (preventing appInit TypeError bootloop)
     if "systemApp.prototype._displayedDisclaimer = function()" not in code:
         errors.append("Missing systemApp.prototype._displayedDisclaimer = function() (causes bootloop!)")
-    if "this._disclaimerTime.remaining = 100;" not in code:
-        errors.append("Expected 100ms disclaimer timer not found in patched output")
+    if "this._disclaimerTime.remaining = -1;" not in code:
+        errors.append("Expected -1 (instant dismiss) disclaimer timer not found in patched output")
 
     if errors:
         print(f"FAIL ({path}):")
@@ -55,7 +55,7 @@ def validate_system_app(code: str, path: str) -> int:
             print(f"  - {e}")
         return 1
 
-    print(f"PASS ({path}): ES5 OK, _displayedDisclaimer intact, timer set to 100ms.")
+    print(f"PASS ({path}): ES5 OK, _displayedDisclaimer intact, instant dismiss (-1) enabled.")
     return 0
 
 
