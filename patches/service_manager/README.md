@@ -2,6 +2,8 @@
 
 Native **800×480** toggle UI added to **Applications → Service Manager** on Mazda Connect v74 (same iframe + local Lua HTTP server architecture as `miata_telemetry`).
 
+![Service Manager screenshot](screenshot.png)
+
 ## Architecture (Zero Boot Performance Impact)
 - **`service/sm_server.lua`**: Loopback-only (`127.0.0.1:8088`) Lua 5.1 HTTP + JSON server using the HU's built-in `socket` + `cjson`. Launched with `sleep 45; nice -n 19` from `start_network.sh` (**0 ms added to CarPlay boot**, 0% CPU while idle).
 - **`ui/`**: Strict ES5 HTML/CSS/JS served same-origin from `127.0.0.1:8088` inside an `800×480` iframe overlay. Open `ui/index.html` directly in any desktop browser for an interactive **DEMO** preview!

@@ -2,6 +2,8 @@
 
 Native, zero-extra-hardware **800×480** live telemetry app added to **Applications → Miata Telemetry** on Mazda Connect v74.
 
+![Miata Telemetry screenshot](screenshot.png)
+
 ## What It Shows (100% Native, Zero OBD-II Hardware)
 - **Tires & Chassis:** Binary TPMS status (`OK` / `LOW` / `FAULT` via `jciVWM`), live **4-wheel speeds** (`FL`/`FR`/`RL`/`RR` via `com.jci.vbs.bcm.GetWheelSpeed`), **Steering Wheel Angle**, and **Brake Pressure**.
 - **G-Force & Drivetrain:** Live **2D G-Force Meter** (Lateral G, Longitudinal G, Yaw Rate), **Gear / Neutral / Clutch** indicators, **RPM**, **Throttle %**, and **Engine Load %**.
