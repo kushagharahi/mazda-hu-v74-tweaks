@@ -112,7 +112,7 @@ def patch_sm_conf(raw_xml: bytes) -> bytes:
                 if dep.get("value") == "stage_3":
                     dep.set("value", "stage_2")
 
-        # Unlock dual-core affinity (0x03) on CarPlay + UI critical path
+        # Unlock dual-core affinity (0x03) on CarPlay + UI critical path (keep sched_priority < sm's -5)
         if name in DUAL_CORE_SERVICES:
             svc.set("affinity_mask", "0x03")
 
