@@ -27,10 +27,14 @@ mount -o rw,remount /
 cp -f "$HERE/out/systemApp.js" /jci/gui/apps/system/js/systemApp.js
 chmod 644 /jci/gui/apps/system/js/systemApp.js
 
-if ! grep -Fq "telemetry_server.lua" /jci/scripts/start_network.sh; then
-  sed -i '/touch \/var\/run\/start_network_ready/i \
-\/usr\/bin\/lua \/tmp\/mnt\/data_persist\/miata_telemetry\/service\/telemetry_server.lua \/tmp\/mnt\/data_persist\/miata_telemetry\/ui <\/dev\/null >\/dev\/null 2>&1 &' /jci/scripts/start_network.sh
-fi
+# Remove any previous telemetry_server.lua hook (including older sed-inserted lines) before appending cleanly
+sed -i '/telemetry_server\.lua/d' /jci/scripts/start_network.sh
+sed -i '/# Miata Telemetry HTTP server/d' /jci/scripts/start_network.sh
+cat >> /jci/scripts/start_network.sh << 'EOF'
+
+# Miata Telemetry HTTP server (127.0.0.1:8787)
+(trap '' HUP; i=0; while [ ! -f /tmp/mnt/data_persist/miata_telemetry/service/telemetry_server.lua ] && [ $i -lt 30 ]; do sleep 1; i=$((i+1)); done; LD_LIBRARY_PATH=/jci/lib:/usr/lib:/lib nice -n 19 /usr/bin/lua /tmp/mnt/data_persist/miata_telemetry/service/telemetry_server.lua /tmp/mnt/data_persist/miata_telemetry/ui </dev/null >/tmp/miata_telemetry.log 2>&1) &
+EOF
 sync
 mount -o ro,remount /
 sync
@@ -39,7 +43,7 @@ sync
 if [ -f /tmp/miata_telemetry.pid ]; then
   kill "$(cat /tmp/miata_telemetry.pid)" 2>/dev/null || true
 fi
-/usr/bin/lua "$INSTALL_DIR/service/telemetry_server.lua" "$INSTALL_DIR/ui" </dev/null >/dev/null 2>&1 &
+LD_LIBRARY_PATH=/jci/lib:/usr/lib:/lib nice -n 19 /usr/bin/lua "$INSTALL_DIR/service/telemetry_server.lua" "$INSTALL_DIR/ui" </dev/null >/tmp/miata_telemetry.log 2>&1 &
 echo $! > /tmp/miata_telemetry.pid
 
 echo "miata_telemetry applied! Open Applications -> Miata Telemetry after reboot."

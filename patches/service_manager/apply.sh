@@ -29,10 +29,14 @@ mount -o rw,remount /
 cp -f "$HERE/out/systemApp.js" /jci/gui/apps/system/js/systemApp.js
 chmod 644 /jci/gui/apps/system/js/systemApp.js
 
-if ! grep -Fq "sm_server.lua" /jci/scripts/start_network.sh; then
-  sed -i '/touch \/var\/run\/start_network_ready/i \
-(sleep 45; nice -n 19 \/usr\/bin\/lua \/tmp\/mnt\/data_persist\/service_manager\/service\/sm_server.lua \/tmp\/mnt\/data_persist\/service_manager\/ui <\/dev\/null >\/dev\/null 2>&1) &' /jci/scripts/start_network.sh
-fi
+# Remove any previous sm_server.lua hook (including older sed-inserted lines) before appending cleanly
+sed -i '/sm_server\.lua/d' /jci/scripts/start_network.sh
+sed -i '/# Service Manager HTTP server/d' /jci/scripts/start_network.sh
+cat >> /jci/scripts/start_network.sh << 'EOF'
+
+# Service Manager HTTP server (127.0.0.1:8088)
+(trap '' HUP; sleep 5; i=0; while [ ! -f /tmp/mnt/data_persist/service_manager/service/sm_server.lua ] && [ $i -lt 30 ]; do sleep 1; i=$((i+1)); done; LD_LIBRARY_PATH=/jci/lib:/usr/lib:/lib nice -n 19 /usr/bin/lua /tmp/mnt/data_persist/service_manager/service/sm_server.lua /tmp/mnt/data_persist/service_manager/ui </dev/null >/tmp/service_manager.log 2>&1) &
+EOF
 sync
 mount -o ro,remount /
 sync
@@ -41,7 +45,7 @@ sync
 if [ -f /tmp/service_manager.pid ]; then
   kill "$(cat /tmp/service_manager.pid)" 2>/dev/null || true
 fi
-nice -n 19 /usr/bin/lua "$INSTALL_DIR/service/sm_server.lua" "$INSTALL_DIR/ui" </dev/null >/dev/null 2>&1 &
+LD_LIBRARY_PATH=/jci/lib:/usr/lib:/lib nice -n 19 /usr/bin/lua "$INSTALL_DIR/service/sm_server.lua" "$INSTALL_DIR/ui" </dev/null >/tmp/service_manager.log 2>&1 &
 echo $! > /tmp/service_manager.pid
 
 echo "service_manager applied! Open Applications -> Service Manager after reboot."
