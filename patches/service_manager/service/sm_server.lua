@@ -25,7 +25,7 @@ local GROUPS = {
     { id = "android_auto",      label = "Android Auto",              probe = "jciAAPA",          services = { "aap_service", "jciAAPA" } },
     { id = "usb_music",         label = "USB Music Browser",         probe = "jciUSBMS",         services = { "jciUSBMS", "jciUSBM", "jciITT", "jciITTS" } },
     { id = "siriusxm",          label = "SiriusXM Satellite Radio",  probe = "jciSXMS",          services = { "jciSXMS", "jciXMMGR", "jciXMDATA", "jcixmad", "jcixm" } },
-    { id = "navigation",        label = "Built-in Navigation",       probe = "jcinavi",          services = { "stage_navi", "jcinavi", "NNG", "JVMM" } },
+    { id = "navigation",        label = "Navigation & Dash Speed Limit", probe = "jcinavi",      services = { "stage_navi", "jcinavi", "NNG", "JVMM" } },
     { id = "hd_traffic",        label = "HD Traffic",                probe = "jcitraffic",       services = { "jcitraffic" } },
     { id = "gracenote",         label = "Gracenote Music DB",        probe = "gracenote_server", services = { "gracenote_server" } },
     { id = "voice_recognition", label = "Voice Recognition / TTS",   probe = "natp",             services = { "stage_vr", "natp", "jciTTSPlayer", "jciVUI", "kapture" } },

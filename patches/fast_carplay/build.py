@@ -18,9 +18,9 @@ import xml.etree.ElementTree as ET
 OUT_DIR = os.path.join(os.path.dirname(os.path.abspath(__file__)), "out")
 
 # Heavy / unused services to disable (autorun="no") when optimizing for Apple CarPlay + Backup Cam + Audio
+# Note: keep stage_navi, jcinavi, NNG, JVMM enabled — Mazda's Traffic Sign Recognition (dash speed limit
+# indicator) depends on the navigation map database / NNG service!
 DISABLE_SERVICES = {
-    # Navigation (keep jciLDS — CarPlay uses it for car GPS over D-Bus!)
-    "stage_navi", "jcinavi", "NNG", "JVMM",
     # Gracenote music DB
     "gracenote_server",
     # Dead Internet Radio
